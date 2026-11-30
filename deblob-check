@@ -17,6 +17,7 @@
 #        modified with 2026-06-01 r19981 (more partial)
 #        modified with 2026-01-24 r19915 (partial)
 #        modified with 2026-10-15 r20023 (partial)
+#        modified with 2026-06-01 r19981 (more partial)
 # Inspired in gNewSense's find-firmware script.
 # Written by Alexandre Oliva <lxoliva@fsfla.org>
 
@@ -8408,6 +8409,9 @@ set_except () {
     # New in 7.3-rc, 6.18.65.
     accept 'int[ ]aw88399_request_firmware_file[(]struct' 'include/sound/aw88399\.h\|sound/soc/codecs/aw88399-lib\.c'
     accept 'EXPORT_SYMBOL_GPL[(]aw88399_request_firmware_file[)]' sound/soc/codecs/aw88399-lib.c
+
+    # New in 7.1-rc, 6.18.66.
+    defsnc '[\t]static[ ]const[ ]struct[ ]nvme_auth_test_values[ ]vals[ ]=' drivers/nvme/common/tests/auth_kunit.c
 
     # Add new patterns above.
     ;;
